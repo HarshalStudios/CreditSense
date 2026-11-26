@@ -1,14 +1,17 @@
 import React from 'react';
 import { CreditCard, Lock } from 'lucide-react';
 
-export function SimpleFooter() {
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+interface SimpleFooterProps {
+  onNavigateHome: () => void;
+  onNavigateBlog: () => void;
+  onNavigateToSection: (id: string) => void;
+}
 
+export function SimpleFooter({
+  onNavigateHome,
+  onNavigateBlog,
+  onNavigateToSection,
+}: SimpleFooterProps) {
   return (
     <footer className="bg-[#050816] border-t border-blue-900/40 py-10 text-slate-400 text-xs">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
@@ -32,14 +35,20 @@ export function SimpleFooter() {
 
           {/* Quick Links */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-slate-300">
-            <button onClick={() => scrollTo('recommender')} className="hover:text-blue-400 transition-colors cursor-pointer">
-              1. Card Finder
+            <button onClick={onNavigateHome} className="hover:text-white transition-colors cursor-pointer">
+              Home
             </button>
-            <button onClick={() => scrollTo('savings-calculator')} className="hover:text-emerald-400 transition-colors cursor-pointer">
-              2. Savings Calculator
+            <button onClick={() => onNavigateToSection('recommender')} className="hover:text-blue-400 transition-colors cursor-pointer">
+              Card Finder
             </button>
-            <button onClick={() => scrollTo('interest-warning')} className="hover:text-rose-400 transition-colors cursor-pointer">
-              3. Interest Warning
+            <button onClick={() => onNavigateToSection('savings-calculator')} className="hover:text-emerald-400 transition-colors cursor-pointer">
+              Savings Calculator
+            </button>
+            <button onClick={() => onNavigateToSection('interest-warning')} className="hover:text-rose-400 transition-colors cursor-pointer">
+              Interest Warning
+            </button>
+            <button onClick={onNavigateBlog} className="hover:text-blue-300 transition-colors cursor-pointer">
+              Blog
             </button>
           </div>
 
